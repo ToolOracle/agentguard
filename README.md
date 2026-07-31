@@ -1,13 +1,13 @@
 # 🛡️ AgentGuard MCP
 
-**Security, Policy & Audit Layer for AI Agent Tool Execution** — 20 tools | Part of [FeedOracle](https://feedoracle.io) & [ToolOracle](https://tooloracle.io)
+**Security, Policy & Audit Layer for AI Agent Tool Execution** — 17 tools | Part of [FeedOracle](https://feedoracle.io) & [ToolOracle](https://tooloracle.io)
 
-![Tools](https://img.shields.io/badge/MCP_Tools-20-10B898?style=flat-square)
+![Tools](https://img.shields.io/badge/MCP_Tools-17-10B898?style=flat-square)
 ![Status](https://img.shields.io/badge/Status-Live-00C853?style=flat-square)
 ![Backend](https://img.shields.io/badge/Backend-SQLite_WAL-4A90D9?style=flat-square)
 ![Tier](https://img.shields.io/badge/Tier-Free-2196F3?style=flat-square)
 
-AgentGuard is the governance and security layer for AI agent workflows. Before any tool executes, AgentGuard evaluates policies, scores risk, detects secrets and injection attempts, logs to a tamper-evident audit trail, and explains every decision. Built for regulated environments, autonomous payments, and enterprise AI agent deployments.
+AgentGuard is the governance and security layer for AI agent workflows. Before any tool executes, AgentGuard evaluates policies, scores risk, detects secrets and injection attempts, records decisions in a local HMAC-tagged audit log, and explains every decision. Designed as a self-hosted governance component for AI-agent workflows.
 
 ## Quick Connect
 
@@ -61,7 +61,7 @@ Agent wants to call: payment_execute({amount: 5000})
 | `policy_preflight` | Pre-flight check before any tool call. Evaluates 7 policies, computes risk score, detects threats, auto-logs. Returns `allowed`/`denied`/`require_approval`/`flagged`. |
 | `tool_risk_score` | 0-100 risk score for tool + input. Detects secrets (API keys, passwords), prompt injection, high-value amounts. `eth_gas`→5, `payment_execute`→95+. |
 | `approval_required` | Check if tool needs human approval. Optionally registers a pending approval request with tracking URL. |
-| `audit_log_write` | Write tool execution to persistent, cryptographically-signed audit log (SQLite WAL). Call after execution to record outcome. |
+| `audit_log_write` | Write tool execution to persistent, HMAC-tagged audit log (SQLite WAL). Call after execution to record outcome. |
 | `audit_log_query` | Query audit trail. Filter by agent, tool, decision, time range. Paginated. Returns signed entries for tamper verification. |
 | `decision_explain` | Human-readable explanation of any allow/deny decision. Pass `request_id` for stored entry or `tool_name` + `tool_args` for fresh analysis. |
 | `rate_limit_check` | Check agent rate limits: 200/min, 5000/hr, 50000/day. Returns per-window usage with percentage. |
@@ -142,7 +142,17 @@ Agent wants to call: payment_execute({amount: 5000})
 
 ## Backend: SQLite WAL-Mode
 
-Persistent, stable, no daemon required. WAL-mode supports 1000+ writes/second. Shared between `feedoracle.io` and `tooloracle.io` — one source of truth.
+Persistent, stable, no daemon required. WAL mode is used for local persistence. Capacity depends on workload, storage, and deployment configuration.
+
+## Security boundaries and limitations
+
+- AgentGuard returns governance decisions; the calling system must enforce them.
+- HMAC tags can help detect modification while the signing secret remains protected.
+- The SQLite database is not immutable or independently notarized.
+- Built-in policies require deployment-specific review.
+- No regulatory certification or legal-compliance guarantee is claimed.
+- Production deployments require independent authentication, network controls,
+  monitoring, backups, and secret management.
 
 ## Links
 
