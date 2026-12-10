@@ -1,15 +1,16 @@
 # 🛡️ AgentGuard MCP
 
-**Security, Policy & Audit Layer for AI Agent Tool Execution** — 20 tools | Part of [FeedOracle](https://feedoracle.io) & [ToolOracle](https://tooloracle.io)
+> **Retired (2026-12-10).** This server is no longer operated; its endpoints answer HTTP 404. The repository is kept for reference only. Current services: https://tooloracle.io/catalog.html
+
+**Security, Policy & Audit Layer for AI Agent Tool Execution** | Part of [FeedOracle](https://feedoracle.io) & [ToolOracle](https://tooloracle.io)
 
 ![Tools](https://img.shields.io/badge/MCP_Tools-20-10B898?style=flat-square)
-![Status](https://img.shields.io/badge/Status-Live-00C853?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Retired-9E9E9E?style=flat-square)
 ![Backend](https://img.shields.io/badge/Backend-SQLite_WAL-4A90D9?style=flat-square)
-![Tier](https://img.shields.io/badge/Tier-Free-2196F3?style=flat-square)
 
 AgentGuard is the governance and security layer for AI agent workflows. Before any tool executes, AgentGuard evaluates policies, scores risk, detects secrets and injection attempts, logs to a tamper-evident audit trail, and explains every decision. Built for regulated environments, autonomous payments, and enterprise AI agent deployments.
 
-## Quick Connect
+## Quick Connect (retired endpoints, HTTP 404)
 
 ```bash
 # FeedOracle (compliance-focused)
@@ -61,7 +62,7 @@ Agent wants to call: payment_execute({amount: 5000})
 | `policy_preflight` | Pre-flight check before any tool call. Evaluates 7 policies, computes risk score, detects threats, auto-logs. Returns `allowed`/`denied`/`require_approval`/`flagged`. |
 | `tool_risk_score` | 0-100 risk score for tool + input. Detects secrets (API keys, passwords), prompt injection, high-value amounts. `eth_gas`→5, `payment_execute`→95+. |
 | `approval_required` | Check if tool needs human approval. Optionally registers a pending approval request with tracking URL. |
-| `audit_log_write` | Write tool execution to persistent, cryptographically-signed audit log (SQLite WAL). Call after execution to record outcome. |
+| `audit_log_write` | Write tool execution to persistent audit log (SQLite WAL). Call after execution to record outcome. |
 | `audit_log_query` | Query audit trail. Filter by agent, tool, decision, time range. Paginated. Returns signed entries for tamper verification. |
 | `decision_explain` | Human-readable explanation of any allow/deny decision. Pass `request_id` for stored entry or `tool_name` + `tool_args` for fresh analysis. |
 | `rate_limit_check` | Check agent rate limits: 200/min, 5000/hr, 50000/day. Returns per-window usage with percentage. |
